@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mailam Engineering College • Unified Portal</title>
+<link rel="icon" href="D:\hacathon\Alumni\alumni\logo-mail-CieAD22m.png">
+<style>
+:root{
+  --bg:#060b19; --card:#0e1733; --card2:#0b1228; --ring:rgba(255,255,255,.08);
+  --text:#eef2ff; --muted:#9fb0d5; --accent1:#7a7cff; --accent2:#ff74c6;
+  --ok:#20e6b4; --warn:#ff6b6b; --cursor-size:22px;
+}
+*{box-sizing:border-box} html,body{height:100%}
+body{
+  margin:0;color:var(--text);
+  font:500 16px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,Inter,Roboto,Arial;
+  background:
+    radial-gradient(1200px 600px at -20% -50%, #1c1440 0%, transparent 40%),
+    radial-gradient(1000px 500px at 120% -50%, #3b1d5a 0%, transparent 40%),
+    var(--bg);
+  letter-spacing:.2px;
+}
+.container{max-width:1200px;margin:0 auto;padding:24px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(6,11,25,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--ring)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:14px}
+.left,.right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;display:block}
+.brand .txt{font-weight:900;letter-spacing:.4px}
+.badge{padding:6px 10px;border-radius:12px;background:linear-gradient(180deg,#11193e,#0b1228);border:1px solid var(--ring);color:#b9c8ff}
+.tabs{display:flex;gap:12px;flex-wrap:wrap}
+.tab{padding:9px 15px;border-radius:16px;border:1px solid var(--ring);background:linear-gradient(180deg,#121a3d,#0b1228);color:#cbd7ff;cursor:pointer;transition:.2s;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+.tab:hover{transform:translateY(-1px)}
+.tab.active{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#0a0f1c;border:0}
+.ghost{background:linear-gradient(180deg,#121a3d,#0b1228);border:1px solid var(--ring);padding:8px 14px;border-radius:14px;color:#cbd7ff}
+.primary{background:linear-gradient(135deg,var(--accent1),var(--accent2));border:0;padding:10px 16px;border-radius:16px;color:#0a101e}
+.grid{display:grid;gap:20px}
+@media(min-width:900px){.grid.cols-2{grid-template-columns:1.1fr .9fr}}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--ring);border-radius:22px;box-shadow:0 8px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.03)}
+.card.pad{padding:22px}
+.h{margin:0 0 12px;font-weight:900;font-size:1.6rem}
+.small{color:var(--muted)}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--ring);background:linear-gradient(180deg,#121a3d,#0b1228);color:#d7e1ff;cursor:pointer;transition:.15s ease}
+.button:hover{transform:translateY(-1px)}
+.button.grad{background:linear-gradient(135deg,var(--accent1),var(--accent2));border:0;color:#0a0f1d}
+.button.warn{background:linear-gradient(180deg,#3a1122,#2a0b18);border:1px solid #4a1d2c;color:#ffc4d2}
+.split{display:grid;gap:18px}
+@media(min-width:1000px){.split{grid-template-columns:1fr 1fr}}
+.profile{display:grid;grid-template-columns:220px 1fr;gap:18px}
+.avatar{width:220px;height:220px;border-radius:22px;border:1px dashed #26306b;background:#121a3b;display:grid;place-items:center;color:#7e89cc;font-weight:800;font-size:68px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.tag{padding:6px 10px;border-radius:12px;background:#12193a;border:1px solid var(--ring);color:#aebcff}
+.row-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.field{display:grid;gap:6px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:12px;background:#0b122b;color:#e9eeff;border:1px solid var(--ring)}
+.table{width:100%;border-collapse:separate;border-spacing:0 10px}
+.table th,.table td{padding:12px 14px}
+.table thead th{color:#aebeff;font-weight:700}
+.tr{background:linear-gradient(180deg,#0f1738,#0c132b);border:1px solid var(--ring);border-radius:12px}
+.tr>td:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px}
+.tr>td:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--ring);background:#0b1228;cursor:pointer}
+.tile img{width:100%;height:130px;object-fit:cover;display:block}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100}
+.viewer.open{display:flex}
+.viewer img{max-width:92vw;max-height:86vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.viewer .close{position:absolute;top:18px;right:22px}
+.hide{display:none!important}
+hr.sep{border:0;border-top:1px solid var(--ring);margin:12px 0 8px}
+footer{padding:26px 0;color:#99abd7;text-align:center}
+
+/* Campus list */
+.campus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.campus-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--ring);background:#0b1228;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.campus-card:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.campus-cover{width:100%;height:200px;object-fit:cover;display:block}
+.campus-meta{position:absolute;inset:auto 0 0 0;padding:10px 12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));color:#e9ecff}
+.campus-title{font-weight:800;letter-spacing:.3px}
+.campus-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag-pill{padding:4px 8px;border-radius:999px;background:#12193a;border:1px solid var(--ring);font-size:.78rem;color:#bcd0ff}
+
+/* Campus view modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:80}
+.modal.open{display:flex}
+.modal .box{max-width:920px;width:92vw;max-height:90vh;overflow:auto;border-radius:18px}
+.modal .stickybar{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,rgba(14,23,51,.98),rgba(11,18,40,.96));border-bottom:1px solid var(--ring);margin:-22px -22px 12px -22px;padding:12px 18px;border-top-left-radius:18px;border-top-right-radius:18px}
+.campus-hero{width:100%;border-radius:16px;overflow:hidden;margin-top:8px}
+.campus-hero img,.campus-hero video{width:100%;max-height:60vh;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--ring);background:#000;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.media-grid img,.media-grid video{width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--ring);background:#000}
+.video-player{width:100%;height:auto;border-radius:14px;border:1px solid var(--ring);background:#000}
+
+/* Fullscreen modal on small devices */
+@media (max-width:640px){
+  .modal .box{width:100vw;height:100vh;max-height:100vh;border-radius:0}
+  .modal .stickybar{margin:0;padding:12px 14px;border-radius:0}
+}
+
+/* Desktop comet only */
+@media (hover:hover) and (pointer:fine){
+  .comet{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd0ee,#ff74c6 70%,transparent 71%);filter:blur(.2px);opacity:.85;transition:transform .03s linear}
+  .ball{position:absolute;width:var(--cursor-size);height:var(--cursor-size);border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe8ff,#ff74c6 60%,#7a7cff 100%);filter:blur(2px);box-shadow:0 0 24px #ff86d1, 0 0 46px #7a7cff;opacity:.92;transition:transform .03s linear}
+}
+</style>
+</head>
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="top container">
+      <div class="left">
+        <div class="brand">
+          <img class="brand-logo" src="D:\hacathon\Alumni\alumni\logo-mail-CieAD22m.png" alt="Mailam Engineering College">
+          <div>
+            <div class="txt">MAILAM ENGINEERING COLLEGE</div>
+            <div class="small" id="brandSub">Unified Portal</div>
+          </div>
+        </div>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="home">Home</button>
+          <button class="tab" data-tab="marks" id="tMarks">Marks</button>
+          <button class="tab" data-tab="marksEntry" id="tEntry">Marks Entry</button>
+          <button class="tab" data-tab="events">Events</button>
+          <button class="tab" data-tab="experiences">Experiences</button>
+          <button class="tab" data-tab="campus">Campus</button>
+          <button class="tab" data-tab="users" id="tUsers">Users</button>
+          <button class="tab" data-tab="settings" id="tSettings">Settings</button>
+        </div>
+      </div>
+      <div class="right">
+        <button class="ghost" id="backBtn">← Back</button>
+        <span class="badge" id="rolePill">GUEST</span>
+        <button class="ghost" id="themeBtn">◐ Theme</button>
+        <button class="primary" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="container grid cols-2" id="home">
+    <section class="card pad" id="homeProfileSec">
+      <h2 class="h">Welcome, <span id="welcomeName">Guest</span> 👋</h2>
+      <div class="profile">
+        <div class="avatar" id="homeAvatar"><span id="avatarInit">?</span></div>
+        <div>
+          <div class="badges"><span class="tag" id="homeEmail">—</span><span class="tag" id="homeRole">guest</span></div>
+          <div class="row-2" id="homeDetails"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card pad" id="homeShortcutsSec">
+      <h2 class="h">Shortcuts</h2>
+      <div class="row">
+        <button class="button" data-jump="events">Events</button>
+        <button class="button" data-jump="experiences">Experiences</button>
+        <button class="button" data-jump="campus">Campus Tour</button>
+        <button class="button" data-jump="marks" id="scMarks">My Marks</button>
+        <button class="button" data-jump="marksEntry" id="scEntry">Marks Entry</button>
+        <button class="button" data-jump="users" id="scUsers">Users (Host)</button>
+        <button class="button" data-jump="settings">Settings</button>
+      </div>
+    </section>
+
+    <section class="card pad" id="loginCard">
+      <h2 class="h">Sign in</h2>
+      <div class="field"><label>User ID</label><input id="loginId" autocomplete="username" placeholder="email or id"></div>
+      <div class="field"><label>Password</label><input id="loginPw" type="password" autocomplete="current-password" placeholder="••••••"></div>
+      <div class="row" style="margin-top:10px"><button class="button grad" id="btnLogin">Sign in</button></div>
+    </section>
+  </div>
+
+  <!-- MARKS -->
+  <div class="container hide" id="marks">
+    <section class="card pad">
+      <h2 class="h">My Marks</h2>
+      <div class="row">
+        <div class="field" style="max-width:320px"><label>Semester</label><select id="semSelect"></select></div>
+      </div>
+      <div style="overflow:auto;margin-top:10px">
+        <table class="table"><thead>
+          <tr><th>Subject</th><th>IA1</th><th>IA2</th><th>IA3</th><th>Model</th><th>Total</th></tr>
+        </thead><tbody id="marksRows"></tbody></table>
+      </div>
+      <div style="overflow:auto;margin-top:10px">
+        <table class="table"><thead>
+          <tr><th>Grades</th><th colspan="5" class="small">Per-subject semester grade</th></tr>
+        </thead><tbody id="gradeRow"></tbody></table>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="card pad" style="flex:1"><div class="small">Semester Total</div><h3 class="h" id="semTotal" style="margin:6px 0 0">0</h3></div>
+        <div class="card pad" style="flex:1"><div class="small">CGPA IA1</div><h3 class="h" id="cgIA1" style="margin:6px 0 0">0</h3></div>
+        <div class="card pad" style="flex:1"><div class="small">CGPA IA2</div><h3 class="h" id="cgIA2" style="margin:6px 0 0">0</h3></div>
+        <div class="card pad" style="flex:1"><div class="small">CGPA IA3</div><h3 class="h" id="cgIA3" style="margin:6px 0 0">0</h3></div>
+        <div class="card pad" style="flex:1"><div class="small">CGPA Model</div><h3 class="h" id="cgModel" style="margin:6px 0 0">0</h3></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MARKS ENTRY -->
+  <div class="container hide" id="marksEntry">
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 class="h">Marks Entry (Faculty)</h2>
+      </div>
+      <div class="row">
+        <div class="field" style="min-width:260px;max-width:360px"><label>Student</label><select id="entryStudent"></select></div>
+        <div class="field" style="min-width:160px;max-width:200px"><label>Semester</label><select id="entrySem"></select></div>
+      </div>
+      <div id="entryBox" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="container hide" id="events">
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 class="h">Events</h2>
+        <button class="button" id="btnOpenEvent">+ Create</button>
+      </div>
+      <div id="eventList"></div>
+    </section>
+  </div>
+
+  <!-- EXPERIENCES -->
+  <div class="container hide" id="experiences">
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 class="h">Alumni Experiences</h2>
+        <button class="button" id="btnOpenExp">+ Share</button>
+      </div>
+      <div id="expFeed"></div>
+    </section>
+  </div>
+
+  <!-- CAMPUS -->
+  <div class="container hide" id="campus">
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 class="h">Campus Showcase</h2>
+        <div class="row">
+          <div class="field" style="min-width:240px">
+            <input id="campSearch" placeholder="Search places, tags..." />
+          </div>
+          <button class="button" id="btnOpenCampus">+ New Post</button>
+        </div>
+      </div>
+      <div class="campus-grid" id="campusList"></div>
+    </section>
+  </div>
+
+  <!-- USERS -->
+  <div class="container hide" id="users">
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 class="h">User Management</h2>
+        <div class="row">
+          <button class="button" id="btnExport">Export JSON</button>
+          <label class="button">Import JSON<input id="impFile" type="file" hidden accept="application/json"></label>
+          <button class="button warn" id="btnReset">Reset</button>
+        </div>
+      </div>
+      <div class="split">
+        <div class="card pad">
+          <h3 class="h" style="font-size:1.2rem">Create Account</h3>
+          <div class="row-2">
+            <div class="field"><label>Name</label><input id="newName"></div>
+            <div class="field"><label>Email (User ID)</label><input id="newEmail"></div>
+            <div class="field"><label>Role</label>
+              <select id="newRole"><option>student</option><option>alumni</option><option>faculty</option><option>host</option></select>
+            </div>
+            <div class="field"><label>Password</label><input id="newPw" type="password"></div>
+            <div class="field"><label>Batch / Course</label><input id="newBatch" placeholder="2026 / CSE"></div>
+            <div class="field"><label>Reg / Roll / Staff</label><input id="newRoll"></div>
+            <div class="field" style="grid-column:1/-1"><label>Photo</label><input id="newPhoto" type="file" accept="image/*"></div>
+          </div>
+          <div class="row" style="margin-top:8px"><button class="button grad" id="btnCreate">Create</button></div>
+        </div>
+
+        <div class="card pad">
+          <h3 class="h" style="font-size:1.2rem">All Users</h3>
+          <div id="userTable"></div>
+
+          <!-- Inline editor -->
+          <div id="inlineEditor" class="card pad" style="margin-top:14px">
+            <h3 class="h" style="font-size:1.2rem">Edit User</h3>
+            <div class="row-2">
+              <div class="field"><label>Name</label><input id="edName"></div>
+              <div class="field"><label>Email</label><input id="edEmail" disabled></div>
+              <div class="field"><label>Role</label><select id="edRole"><option>student</option><option>alumni</option><option>faculty</option><option>host</option></select></div>
+              <div class="field"><label>Phone</label><input id="edPhone"></div>
+              <div class="field"><label>Change Password</label><input id="edPw" type="password" placeholder="leave blank to keep"></div>
+              <div class="field" style="grid-column:1/-1"><label>Photo</label><input id="edPhoto" type="file" accept="image/*"></div>
+
+              <!-- Personal -->
+              <div class="field"><label>Gender</label><select id="edGender"><option value="">—</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+              <div class="field"><label>DOB</label><input id="edDob" type="date"></div>
+              <div class="field"><label>Blood</label><input id="edBlood"></div>
+              <div class="field"><label>Religion</label><input id="edReligion"></div>
+              <div class="field"><label>Caste / Community</label><input id="edCaste"></div>
+              <div class="field" style="grid-column:1/-1"><label>Address</label><input id="edAddress"></div>
+
+              <!-- Role info -->
+              <div class="field" style="grid-column:1/-1"><label class="small">Role Fields</label></div>
+              <div class="field"><label>Program / Dept / Passout</label><input id="ed1"></div>
+              <div class="field"><label>Batch / StaffID / Company</label><input id="ed2"></div>
+              <div class="field"><label>Section / Desig / Title</label><input id="ed3"></div>
+              <div class="field"><label>Year / — / —</label><input id="ed4"></div>
+              <div class="field"><label>Reg / Roll</label><input id="edReg"></div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <button class="button grad" id="edSave">Save Changes</button>
+              <button class="button" id="edCancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="container hide" id="settings">
+    <section class="card pad">
+      <h2 class="h">Settings</h2>
+      <div id="settingsContent"></div>
+    </section>
+  </div>
+
+  <!-- Image viewer -->
+  <div class="viewer" id="viewer"><button class="button grad close" id="viewerClose">Close</button><img alt=""></div>
+
+  <!-- Desktop comet -->
+  <div class="comet" id="comet"></div>
+
+  <!-- Create Event Modal -->
+  <div class="modal" id="eventModal">
+    <div class="box card pad">
+      <h3 class="h" style="font-size:1.2rem">Create Event</h3>
+      <div class="row-2">
+        <div class="field"><label>Title</label><input id="evTitle"></div>
+        <div class="field"><label>When</label><input id="evWhen" placeholder="25 Sept 2025, 11:00 am"></div>
+        <div class="field"><label>Where</label><input id="evWhere" placeholder="Auditorium"></div>
+        <div class="field" style="grid-column:1/-1"><label>Description</label><textarea id="evDesc" rows="3"></textarea></div>
+        <div class="field" style="grid-column:1/-1"><label>Posters (multiple)</label><input id="evImgs" type="file" accept="image/*" multiple></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="button grad" id="evCreate">Create</button><button class="button" id="evCancel">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- Create Experience Modal -->
+  <div class="modal" id="expModal">
+    <div class="box card pad">
+      <h3 class="h" style="font-size:1.2rem">Share Experience (Alumni)</h3>
+      <div class="row-2">
+        <div class="field"><label>Title</label><input id="xpTitle"></div>
+        <div class="field" style="grid-column:1/-1"><label>Story</label><textarea id="xpText" rows="4" placeholder="Write your experience..."></textarea></div>
+        <div class="field" style="grid-column:1/-1"><label>Images (multiple)</label><input id="xpImgs" type="file" accept="image/*" multiple></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="button grad" id="xpCreate">Post</button><button class="button" id="xpCancel">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- Create Campus Post Modal -->
+  <div class="modal" id="campusModal">
+    <div class="box card pad">
+      <h3 class="h" style="font-size:1.2rem">Create Campus Post</h3>
+      <div class="row-2">
+        <div class="field"><label>Title</label><input id="campTitle" placeholder="e.g., Main Auditorium"></div>
+        <div class="field"><label>Tags (comma/# separated)</label><input id="campTags" placeholder="#auditorium, #fest, #lab"></div>
+        <div class="field" style="grid-column:1/-1"><label>Description</label><textarea id="campText" rows="3" placeholder="Short info about this place..."></textarea></div>
+        <div class="field" style="grid-column:1/-1"><label>Images (multiple)</label><input id="campImgs" type="file" accept="image/*" multiple></div>
+        <!-- Mobile-friendly: allow camera recording or gallery pick -->
+        <div class="field" style="grid-column:1/-1"><label>Videos (optional, multiple)</label><input id="campVids" type="file" accept="video/*" capture multiple></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="button grad" id="campCreate">Post</button><button class="button" id="campCancel">Cancel</button></div>
+    </div>
+  </div>
+
+  <!-- Campus Post View Modal -->
+  <div class="modal" id="campusView">
+    <div class="box card pad" id="cvBox">
+      <div class="stickybar row" style="align-items:center;justify-content:space-between">
+        <button class="button" id="cvBack">← Back</button>
+        <div class="small" id="cvDate"></div>
+      </div>
+      <h3 class="h" id="cvTitle" style="font-size:1.3rem;margin-top:-6px">Campus Post</h3>
+      <div class="row" id="cvTags" style="margin:6px 0;flex-wrap:wrap;gap:8px"></div>
+      <div class="campus-hero" id="cvHero"></div>
+      <div class="field" style="margin-top:10px"><label>Description</label>
+        <div class="tag" id="cvText" style="white-space:pre-wrap"></div>
+      </div>
+      <div class="media-grid" id="cvMedia"></div>
+    </div>
+  </div>
+
+<script>
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const store={read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+const fileToData=f=>new Promise(r=>{if(!f)return r('');const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
+
+/* ===== Seed ===== */
+(function seed(){
+  if(localStorage.getItem('mec:seed')) return;
+  const users=[
+    {id:uid(),email:'host@admin',pw:'123456',role:'host',name:'Admin Host',phone:'',photo:'',details:{},roleInfo:{}},
+    {id:uid(),email:'fac@cse',pw:'123456',role:'faculty',name:'Prof. Kannan',phone:'',photo:'',details:{},roleInfo:{department:'CSE',staffId:'CSE123'}},
+    {id:uid(),email:'alum@2019',pw:'123456',role:'alumni',name:'Alum Priya',phone:'',photo:'',details:{},roleInfo:{passout:'2019',company:'',title:''}},
+    {id:uid(),email:'stu@cse',pw:'123456',role:'student',name:'Dev Student',phone:'',photo:'',details:{},roleInfo:{regNo:'23CS0012',rollNo:'23CS0012',program:'B.E',department:'CSE',batch:'2026',section:'A',year:'II'}}
+  ];
+  store.write('mec:users',users);
+  store.write('mec:marks',{});
+  store.write('mec:events',[]);
+  store.write('mec:exps',[]);
+  store.write('mec:campus',[]);
+  localStorage.setItem('mec:seed','1');
+})();
+
+/* ===== State ===== */
+let me=store.read('mec:me',null);
+let users=store.read('mec:users',[]);
+let marksDB=store.read('mec:marks',{}); 
+let eventsDB=store.read('mec:events',[]);
+let expsDB=store.read('mec:exps',[]);
+let campusDB=store.read('mec:campus',[]);
+const grades=['O','O+','A+','A','B+','B','C+','C','RA'];
+
+/* ===== Theme ===== */
+let dark=store.read('mec:dark',true);
+function applyTheme(){document.documentElement.style.filter=dark?'none':'invert(1) hue-rotate(180deg)';}
+applyTheme();
+$('#themeBtn').onclick=()=>{dark=!dark;store.write('mec:dark',dark);applyTheme()}
+
+/* ===== Routing / Tabs / History ===== */
+const publicTabs=new Set(['home','events','experiences','campus']);
+function setTabHash(name, replace=false){
+  const url='#tab='+name;
+  if(replace) history.replaceState({tab:name},'',url);
+  else history.pushState({tab:name},'',url);
+}
+function getHash(){
+  const h=location.hash||'';
+  const t=h.match(/#tab=([a-z]+)/i);
+  const c=h.match(/#campus=([a-z0-9]+)/i);
+  const p=h.match(/#profile=([a-z0-9]+)/i);
+  return {tab:t?.[1], campus:c?.[1], profile:p?.[1]};
+}
+function showTab(name, push=true){
+  if(!me && !publicTabs.has(name)) name='home';
+  $$('#tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  ['home','marks','marksEntry','events','experiences','campus','users','settings'].forEach(id=>$('#'+id).classList.toggle('hide',id!==name));
+  if(name==='marks') renderMarks();
+  if(name==='marksEntry') renderEntry();
+  if(name==='events') renderEvents();
+  if(name==='experiences') renderExps();
+  if(name==='campus') renderCampus();
+  if(name==='users') renderUsers();
+  if(name==='settings') renderSettings();
+  if(push) setTabHash(name);
+  // ensure any playing videos are stopped when you change tabs
+  if(name!=='campus') closeCampusView(true);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#tabs').addEventListener('click',e=>{if(e.target.classList.contains('tab'))showTab(e.target.dataset.tab)});
+$$('[data-jump]').forEach(b=>b.onclick=()=>showTab(b.dataset.jump));
+$('#backBtn').onclick=()=>history.back();
+
+/* ===== Session ===== */
+function setSession(u){
+  me=u; store.write('mec:me',me);
+  $('#tUsers').classList.toggle('hide',me?.role!=='host' && me?.role!=='faculty');
+  $('#scUsers').classList.toggle('hide',me?.role!=='host' && me?.role!=='faculty');
+  $('#tMarks').classList.toggle('hide',me?.role!=='student');
+  $('#scMarks').classList.toggle('hide',me?.role!=='student');
+  $('#tEntry').classList.toggle('hide',me?.role!=='faculty');
+  $('#scEntry').classList.toggle('hide',me?.role!=='faculty');
+  $('#tSettings').classList.toggle('hide',!me);
+
+  $('#brandSub').textContent=me?me.email:'Unified Portal';
+  $('#rolePill').textContent=me?me.role.toUpperCase():'GUEST';
+
+  const logged=!!me;
+  $('#homeProfileSec').classList.toggle('hide',!logged);
+  $('#homeShortcutsSec').classList.toggle('hide',!logged);
+  $('#loginCard').classList.toggle('hide',logged);
+
+  if(!logged){ $('#loginId').value=''; $('#loginPw').value=''; } else { hydrateHome(); }
+}
+$('#logoutBtn').onclick=()=>{me=null;store.write('mec:me',null);setSession(null);showTab('home')}
+$('#btnLogin').onclick=()=>{
+  const id=$('#loginId').value.trim(), pw=$('#loginPw').value.trim();
+  const u=users.find(x=>x.email===id && x.pw===pw);
+  if(!u) return alert('Invalid credentials'); setSession(u); showTab('home');
+};
+$('#loginId').value=''; $('#loginPw').value='';
+setSession(me);
+
+/* ===== Home ===== */
+function addField(k,v){ const f=document.createElement('div'); f.className='field'; f.innerHTML=`<label>${k}</label><div class="tag">${v||'—'}</div>`; return f; }
+function hydrateHome(){
+  $('#welcomeName').textContent=me?me.name:'Guest';
+  $('#homeEmail').textContent=me?me.email:'—';
+  $('#homeRole').textContent=me?me.role:'guest';
+  const av=$('#homeAvatar'); av.innerHTML='';
+  if(me?.photo){ av.innerHTML=`<img src="${me.photo}" alt="profile">`; }
+  else { const s=document.createElement('span'); s.textContent=(me?.name||'?').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase(); av.appendChild(s) }
+  const box=$('#homeDetails'); box.innerHTML='';
+
+  if(!me) return;
+  const d=me.details||{}, r=me.roleInfo||{};
+  [
+    ['Email',me.email],['Phone',me.phone],['DOB',d.dob],['Gender',d.gender],['Blood',d.blood],
+    ['Religion',d.religion],['Caste / Community',d.caste],['Address',d.address]
+  ].forEach(([k,v])=>box.appendChild(addField(k,v)));
+
+  if(me.role==='student'){
+    [['University','Anna University'],['Program',r.program],['Department',r.department],['Batch',r.batch],['Section',r.section],['Year',r.year],['Reg / Roll',r.regNo||r.rollNo]]
+    .forEach(([k,v])=>box.appendChild(addField(k,v)));
+  }else if(me.role==='faculty'){
+    [['Department',r.department],['Staff ID',r.staffId],['Designation',r.designation]].forEach(([k,v])=>box.appendChild(addField(k,v)));
+  }else if(me.role==='alumni'){
+    [['Passout',r.passout],['Company',r.company],['Title',r.title]].forEach(([k,v])=>box.appendChild(addField(k,v)));
+  }
+}
+$('#homeAvatar').onclick=()=>{ if(me?.photo) openViewer(me.photo) };
+
+/* ===== Marks ===== */
+function ensureSem(userId,sem){ marksDB[userId]??={}; marksDB[userId][sem]??=['Tamil','English','Maths','Python','Chemistry','Physics'].map(s=>({subject:s,ia1:0,ia2:0,ia3:0,model:0,grade:''})); store.write('mec:marks',marksDB); return marksDB[userId][sem]; }
+function semList(userId){ const d=marksDB[userId]||{}; const ks=Object.keys(d); if(ks.length===0){ensureSem(userId,'1'); return ['1']} return ks.sort((a,b)=>+a-+b)}
+function calcCgpa(total){ const p=Math.max(0,Math.min(100,total)); if(p>=90)return 10; if(p>=85)return 9.5; if(p>=80)return 9; if(p>=75)return 8.5; if(p>=70)return 8; if(p>=65)return 7.5; if(p>=60)return 7; if(p>=55)return 6.5; if(p>=50)return 6; return 0; }
+function renderMarks(){
+  if(me?.role!=='student'){ $('#marks').classList.add('hide'); return }
+  const semSel=$('#semSelect'); semSel.innerHTML=''; for(const s of semList(me.id)){ const o=document.createElement('option'); o.value=s;o.textContent=s; semSel.appendChild(o) }
+  semSel.onchange=draw; semSel.value=semSel.options[0].value; draw();
+  function draw(){
+    const rows=ensureSem(me.id, semSel.value); const tbody=$('#marksRows'); tbody.innerHTML='';
+    const gradesT=$('#gradeRow'); gradesT.innerHTML='';
+    let tot={ia1:0,ia2:0,ia3:0,model:0,sum:0};
+    rows.forEach(r=>{ const total=(+r.ia1)+(+r.ia2)+(+r.ia3)+(+r.model); tot.ia1+=+r.ia1; tot.ia2+=+r.ia2; tot.ia3+=+r.ia3; tot.model+=+r.model; tot.sum+=total;
+      const tr=document.createElement('tr'); tr.className='tr'; tr.innerHTML=`<td>${r.subject}</td><td>${r.ia1}</td><td>${r.ia2}</td><td>${r.ia3}</td><td>${r.model}</td><td>${total}</td>`; tbody.appendChild(tr);
+    });
+    const foot=document.createElement('tr'); foot.className='tr'; foot.innerHTML=`<td><b>TOTAL</b></td><td>${tot.ia1}</td><td>${tot.ia2}</td><td>${tot.ia3}</td><td>${tot.model}</td><td>${tot.sum}</td>`; tbody.appendChild(foot);
+    const gtr=document.createElement('tr'); gtr.className='tr'; gtr.innerHTML='<td style="font-weight:700">GRADES</td>'+rows.map(r=>`<td colspan="1" style="text-align:center">${r.grade||'—'}</td>`).slice(0,4).join('')+`<td colspan="2"></td>`;
+    gradesT.appendChild(gtr);
+    $('#semTotal').textContent=tot.sum; $('#cgIA1').textContent=calcCgpa(tot.ia1).toFixed(2); $('#cgIA2').textContent=calcCgpa(tot.ia2).toFixed(2); $('#cgIA3').textContent=calcCgpa(tot.ia3).toFixed(2); $('#cgModel').textContent=calcCgpa(tot.model).toFixed(2);
+  }
+}
+
+/* ===== Faculty entry ===== */
+function renderEntry(){
+  if(me?.role!=='faculty'){ $('#marksEntry').classList.add('hide'); return }
+  const selStu=$('#entryStudent'), selSem=$('#entrySem'), box=$('#entryBox'); selStu.innerHTML=''; selSem.innerHTML='';
+  const stus=users.filter(u=>u.role==='student'); stus.forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=`${u.name} (${u.email})`; selStu.appendChild(o)});
+  const stuId=selStu.value||stus[0]?.id; for(const s of semList(stuId)){const o=document.createElement('option');o.value=s;o.textContent=s; selSem.appendChild(o)}
+  selStu.onchange=()=>renderEntry(); selSem.onchange=draw; draw();
+  function draw(){
+    const sid=selStu.value, sem=selSem.value; const rows=ensureSem(sid,sem);
+    const tbl=document.createElement('table'); tbl.className='table'; tbl.innerHTML='<thead><tr><th>Subject</th><th>IA1</th><th>IA2</th><th>IA3</th><th>Model</th><th>Grade</th></tr></thead>';
+    const tb=document.createElement('tbody'); rows.forEach(r=>{ const tr=document.createElement('tr'); tr.className='tr'; tr.innerHTML=`
+        <td>${r.subject}</td>
+        <td><input type="number" min="0" max="100" value="${r.ia1}"></td>
+        <td><input type="number" min="0" max="100" value="${r.ia2}"></td>
+        <td><input type="number" min="0" max="100" value="${r.ia3}"></td>
+        <td><input type="number" min="0" max="100" value="${r.model}"></td>
+        <td><select>${grades.map(g=>`<option ${r.grade===g?'selected':''}>${g}</option>`).join('')}</select></td>`;
+      const [ia1,ia2,ia3,model,gsel]=tr.querySelectorAll('input,select');
+      [ia1,ia2,ia3,model].forEach((inp,i)=>inp.onchange=()=>{['ia1','ia2','ia3','model'].forEach((k,ix)=>{if(ix===i) r[k]=+inp.value||0});persistMarks()});
+      gsel.onchange=()=>{r.grade=gsel.value;persistMarks()};
+      tb.appendChild(tr);
+    }); tbl.appendChild(tb);
+    const add=document.createElement('button'); add.className='button'; add.textContent='+ Add subject'; add.onclick=()=>{rows.push({subject:prompt('Subject?')||'Subject',ia1:0,ia2:0,ia3:0,model:0,grade:''});persistMarks();draw()};
+    box.innerHTML=''; box.appendChild(tbl); box.appendChild(add);
+  }
+}
+function persistMarks(){ store.write('mec:marks',marksDB); if(!$('#marks').classList.contains('hide')) renderMarks() }
+
+/* ===== Events ===== */
+function renderEvents(){
+  const list=$('#eventList'); list.innerHTML='';
+  eventsDB.sort((a,b)=> (b.ts||0)-(a.ts||0));
+  for(const ev of eventsDB){
+    const going=Object.values(ev.rsvp||{}).filter(v=>v==='yes').length;
+    const not=Object.values(ev.rsvp||{}).filter(v=>v==='no').length;
+    const cards=document.createElement('div'); cards.className='card pad'; cards.style.marginBottom='12px';
+    cards.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div style="flex:1">
+        <div class="h" style="font-size:1.2rem">${ev.title}</div>
+        <div class="small">${ev.when||''} • ${ev.where||''}</div>
+        <div class="small" style="margin-top:6px">${ev.desc||''}</div>
+        <div class="row" style="margin-top:8px">
+          <button class="button grad" data-yes>I'm coming</button>
+          <button class="button" data-no>Can't</button>
+          <div class="tag">Yes: ${going}</div><div class="tag">No: ${not}</div>
+        </div>
+      </div>
+      <div style="min-width:240px;max-width:460px;width:42%"><div class="gallery">${(ev.images||[]).map((src,i)=>`<div class="tile"><img src="${src}" alt="poster ${i}"></div>`).join('')||'<div class="small">No posters</div>'}</div></div>
+    </div>`;
+    cards.querySelectorAll('.tile img').forEach(img=>img.onclick=()=>openViewer(img.src));
+    cards.querySelector('[data-yes]').onclick=()=>vote(ev,'yes');
+    cards.querySelector('[data-no]').onclick=()=>vote(ev,'no');
+    list.appendChild(cards);
+  }
+}
+function vote(ev,v){ if(!me) return alert('Sign in'); ev.rsvp=ev.rsvp||{}; if(ev.rsvp[me.id]===v) return; ev.rsvp[me.id]=v; store.write('mec:events',eventsDB); renderEvents(); }
+$('#btnOpenEvent').onclick=()=>{ if(!me||!['host','faculty'].includes(me.role)) return alert('Only Host/Faculty'); $('#eventModal').classList.add('open'); }
+$('#evCancel').onclick=()=>$('#eventModal').classList.remove('open');
+$('#evCreate').onclick=async()=>{
+  const title=$('#evTitle').value.trim(); if(!title) return alert('Title?');
+  const images=[]; for(const f of $('#evImgs').files) images.push(await fileToData(f));
+  eventsDB.push({id:uid(),title,when:$('#evWhen').value,where:$('#evWhere').value,desc:$('#evDesc').value,images,rsvp:{},ts:Date.now()});
+  store.write('mec:events',eventsDB); $('#eventModal').classList.remove('open'); renderEvents();
+};
+
+/* ===== Experiences ===== */
+function renderExps(){
+  const feed=$('#expFeed'); feed.innerHTML='';
+  expsDB.sort((a,b)=> (b.ts||0)-(a.ts||0));
+  for(const p of expsDB){
+    const u=users.find(x=>x.id===p.by)||{name:'Alumni'};
+    const card=document.createElement('div'); card.className='card pad'; card.style.marginBottom='12px';
+    card.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div style="flex:1">
+        <div class="h" style="font-size:1.2rem">${p.title||'—'}</div>
+        <div class="small">${u.name} • ${new Date(p.ts).toLocaleDateString()}</div>
+        <div class="small" style="margin-top:6px">${p.text||''}</div>
+      </div>
+      <div style="min-width:260px;max-width:520px;width:48%"><div class="gallery">${(p.images||[]).map((src,i)=>`<div class="tile"><img src="${src}" alt="img ${i}"></div>`).join('')||'<div class="small">No images</div>'}</div></div>
+    </div>`;
+    card.querySelectorAll('.tile img').forEach(img=>img.onclick=()=>openViewer(img.src));
+    feed.appendChild(card);
+  }
+}
+$('#btnOpenExp').onclick=()=>{ if(!me||me.role!=='alumni') return alert('Only Alumni can post'); $('#expModal').classList.add('open') }
+$('#xpCancel').onclick=()=>$('#expModal').classList.remove('open');
+$('#xpCreate').onclick=async()=>{
+  if(!me||me.role!=='alumni') return alert('Only Alumni');
+  const title=$('#xpTitle').value.trim(); if(!title) return alert('Title?');
+  const images=[]; for(const f of $('#xpImgs').files) images.push(await fileToData(f));
+  expsDB.push({id:uid(),by:me.id,title,text:$('#xpText').value,images,ts:Date.now()});
+  store.write('mec:exps',expsDB); $('#expModal').classList.remove('open'); renderExps();
+};
+
+/* ===== Campus ===== */
+function renderCampus(){
+  const list = $('#campusList');
+  const btn = $('#btnOpenCampus');
+  const search = $('#campSearch');
+  btn.classList.toggle('hide', !me || !['host','faculty'].includes(me.role));
+  search.oninput = draw;
+  draw();
+  function draw(){
+    const q = (search.value||'').toLowerCase().trim();
+    list.innerHTML = '';
+    const posts = campusDB
+      .slice()
+      .sort((a,b)=>(b.ts||0)-(a.ts||0))
+      .filter(p=>{
+        if(!q) return true;
+        const tags=(p.tags||[]).join(' ').toLowerCase();
+        return (p.title||'').toLowerCase().includes(q) ||
+               (p.text||'').toLowerCase().includes(q) ||
+               tags.includes(q);
+      });
+
+    if(posts.length===0){
+      const empty=document.createElement('div');
+      empty.className='small';
+      empty.textContent='No campus posts yet.';
+      list.appendChild(empty);
+      return;
+    }
+
+    for(const p of posts){
+      const card=document.createElement('div');
+      card.className='campus-card';
+      const cover=(p.videos?.[0]) ? '' : (p.images&&p.images[0])||'';
+      const tg=(p.tags||[]).slice(0,6).map(t=>`<span class="tag-pill">${t}</span>`).join('');
+      card.innerHTML=`
+        ${cover ? `<img class="campus-cover" src="${cover}" alt="${p.title||'image'}">` : `<div class="campus-cover" style="display:grid;place-items:center;font-size:.9rem;color:#a9b7ff;border-top-left-radius:16px;border-top-right-radius:16px;border:1px solid var(--ring)"><span>🎬 Video post</span></div>`}
+        <div class="campus-meta">
+          <div class="campus-title">${p.title||'Untitled'}</div>
+          <div class="small">${new Date(p.ts).toLocaleDateString()}</div>
+          <div class="campus-tags">${tg}</div>
+        </div>`;
+      card.onclick=()=>openCampusView(p,true);
+      list.appendChild(card);
+    }
+  }
+}
+$('#btnOpenCampus').onclick=()=>{
+  if(!me || !['host','faculty'].includes(me.role)) return alert('Only Host/Faculty can post.');
+  $('#campusModal').classList.add('open');
+};
+$('#campCancel').onclick=()=>$('#campusModal').classList.remove('open');
+$('#campCreate').onclick=async()=>{
+  if(!me || !['host','faculty'].includes(me.role)) return;
+  const title = $('#campTitle').value.trim();
+  if(!title) return alert('Title is required');
+  const raw = $('#campTags').value.trim();
+  const tags = raw ? raw.split(/[, ]+/).map(t=>t.startsWith('#')?t:('#'+t)).filter(Boolean) : [];
+  const text  = $('#campText').value.trim();
+
+  const images=[]; for(const f of $('#campImgs').files) images.push(await fileToData(f));
+  const videos=[]; for(const f of $('#campVids').files) videos.push(await fileToData(f)); // works on mobile (camera or gallery)
+
+  const post={ id: uid(), title, text, tags, images, videos, by: me.id, ts: Date.now() };
+  campusDB.push(post);
+  store.write('mec:campus', campusDB);
+
+  // reset fields
+  $('#campTitle').value=''; $('#campTags').value=''; $('#campText').value='';
+  $('#campImgs').value=''; $('#campVids').value='';
+  $('#campusModal').classList.remove('open');
+  renderCampus();
+};
+
+/* Campus view modal + History */
+function pill(t){const s=document.createElement('span');s.className='tag-pill';s.textContent=t;return s}
+function openCampusView(p, push=false){
+  $('#cvTitle').textContent = p.title || 'Campus Post';
+  $('#cvDate').textContent  = new Date(p.ts).toLocaleString();
+  const tagsBox = $('#cvTags'); tagsBox.innerHTML=''; (p.tags||[]).forEach(t=>tagsBox.appendChild(pill(t)));
+  $('#cvText').textContent = p.text || '—';
+
+  const hero = $('#cvHero'); hero.innerHTML='';
+  if((p.videos||[]).length>0){
+    const v=document.createElement('video');
+    v.className='video-player';
+    v.src=p.videos[0];
+    v.controls=true; v.playsInline=true; v.preload='metadata';
+    hero.appendChild(v);
+  }else if((p.images||[]).length>0){
+    const img=document.createElement('img'); img.src=p.images[0]; img.alt='cover'; hero.appendChild(img);
+  }else{
+    hero.innerHTML='<div class="tag">No media</div>';
+  }
+
+  const media=$('#cvMedia'); media.innerHTML='';
+  (p.images||[]).slice((p.videos?.length?0:1)).forEach(src=>{
+    const i=document.createElement('img'); i.src=src; i.alt='image'; i.onclick=()=>openViewer(src); media.appendChild(i);
+  });
+  (p.videos||[]).slice(1).forEach(src=>{
+    const v=document.createElement('video'); v.src=src; v.controls=true; v.playsInline=true; v.preload='metadata'; media.appendChild(v);
+  });
+
+  $('#campusView').classList.add('open');
+  if(push) history.pushState({campus:p.id},'', '#campus='+p.id);
+}
+function stopVideos(scope){
+  const root = (typeof scope==='string') ? $(scope) : scope;
+  if(!root) return;
+  root.querySelectorAll('video').forEach(v=>{
+    try{ v.pause(); v.removeAttribute('src'); v.load(); }catch{}
+  });
+}
+function closeCampusView(silent=false){
+  const v = $('#campusView');
+  if(!v.classList.contains('open')) return;
+  stopVideos(v);
+  v.classList.remove('open');
+  // free memory so iOS/Android don't keep audio
+  $('#cvHero').innerHTML=''; $('#cvMedia').innerHTML='';
+  if(!silent) history.replaceState(getHash().tab?{tab:getHash().tab}:{},'', '#tab='+(getHash().tab||'home'));
+}
+$('#cvBack').onclick=()=>history.back();
+
+/* ===== Users (Host + Faculty limited) ===== */
+let editingUserId=null;
+function renderUsers(){
+  if(!me || (me.role!=='host' && me.role!=='faculty')) return showTab('home');
+  const box=$('#userTable'); box.innerHTML='';
+  const table=document.createElement('table'); table.className='table';
+  table.innerHTML='<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Info</th><th>Actions</th></tr></thead>';
+  const tb=document.createElement('tbody'); users.forEach(u=>{
+    const info=(u.role==='student')?(u.roleInfo?.regNo||u.roleInfo?.rollNo||''):(u.role==='faculty')?(u.roleInfo?.department||''):(u.role==='alumni')?(u.roleInfo?.passout||''):'';    
+    const canEdit = me.role==='host' || (me.role==='faculty' && u.role==='student');
+    const tr=document.createElement('tr'); tr.className='tr';
+    tr.innerHTML=`<td>${u.name}</td><td>${u.email}</td><td>${u.role}</td><td>${info}</td>
+      <td>
+        ${canEdit?'<button class="button" data-edit="'+u.id+'">Edit</button>':''}
+        ${me.role==='host'?` <button class="button" data-share="${u.id}">Share</button> <button class="button warn" data-del="${u.id}">Delete</button>`:''}
+      </td>`;
+    tb.appendChild(tr);
+  }); table.appendChild(tb); box.appendChild(table);
+
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete user?')){users=users.filter(u=>u.id!==b.dataset.del);store.write('mec:users',users);renderUsers()}});
+  box.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));
+  box.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{const link=location.origin+location.pathname+'#profile='+b.dataset.share; navigator.clipboard?.writeText(link); alert('Profile link copied:\n'+link)});
+
+  $('#btnCreate').onclick=async()=>{
+    const n=$('#newName').value.trim(), e=$('#newEmail').value.trim(), pw=$('#newPw').value.trim(), role=$('#newRole').value;
+    if(!n||!e||!pw) return alert('Fill name/email/password');
+    if(users.some(u=>u.email===e)) return alert('User exists');
+    const photo=await fileToData($('#newPhoto').files?.[0]);
+    const u={id:uid(),email:e,pw,role,name:n,phone:'',photo:photo||'',details:{},roleInfo:{}};
+    if(role==='student'){u.roleInfo={regNo:$('#newRoll').value,rollNo:$('#newRoll').value,program:'B.E',department:($('#newBatch').value.split('/')[1]||'').trim(),batch:($('#newBatch').value.split('/')[0]||'').trim(),section:'A',year:''}}
+    if(role==='faculty'){u.roleInfo={department:($('#newBatch').value.split('/')[1]||'CSE').trim(),staffId:$('#newRoll').value,designation:''}}
+    if(role==='alumni'){u.roleInfo={passout:($('#newBatch').value.split('/')[0]||'').trim(),company:'',title:''}}
+    users.push(u); store.write('mec:users',users); renderUsers(); alert('Created');
+  };
+  $('#btnExport').onclick=()=>download('mec-backup.json',JSON.stringify({users,marksDB,eventsDB,expsDB,campusDB},null,2));
+  $('#impFile').onchange=async e=>{const f=e.target.files[0]; if(!f) return; const j=JSON.parse(await f.text()); if(j.users) users=j.users; if(j.marksDB) marksDB=j.marksDB; if(j.eventsDB) eventsDB=j.eventsDB; if(j.expsDB) expsDB=j.expsDB; if(j.campusDB) campusDB=j.campusDB; store.write('mec:users',users);store.write('mec:marks',marksDB);store.write('mec:events',eventsDB);store.write('mec:exps',expsDB);store.write('mec:campus',campusDB); renderUsers(); alert('Imported');};
+  $('#btnReset').onclick=()=>{ if(confirm('Reset & clear storage?')){ localStorage.clear(); location.reload() } };
+}
+function openEditor(id){
+  const ed=$('#inlineEditor'); ed.classList.add('open'); editingUserId=id;
+  const u=users.find(x=>x.id===id); if(!u) return;
+  $('#edName').value=u.name||''; $('#edEmail').value=u.email||''; $('#edRole').value=u.role||''; $('#edPhone').value=u.phone||''; $('#edPw').value='';
+  const d=u.details||{}; $('#edGender').value=d.gender||''; $('#edDob').value=d.dob||''; $('#edBlood').value=d.blood||''; $('#edReligion').value=d.religion||''; $('#edCaste').value=d.caste||''; $('#edAddress').value=d.address||'';
+  const r=u.roleInfo||{}; $('#ed1').value=(u.role==='student'?r.program:(u.role==='faculty'?r.department:r.passout))||''; $('#ed2').value=(u.role==='student'?r.batch:(u.role==='faculty'?r.staffId:r.company))||''; $('#ed3').value=(u.role==='student'?r.section:(u.role==='faculty'?r.designation:r.title))||''; $('#ed4').value=(u.role==='student'?r.year:'')||''; $('#edReg').value=(r.regNo||r.rollNo||'');
+  const canChange = me.role==='host' || (me.role==='faculty' && u.role==='student');
+  ed.querySelectorAll('input,select').forEach(inp=>{
+    if(inp.id==='edEmail') return;
+    inp.disabled=!canChange;
+  });
+  $('#edSave').disabled=!canChange;
+}
+$('#edCancel').onclick=()=>{$('#inlineEditor').classList.remove('open'); editingUserId=null;}
+$('#edSave').onclick=async()=>{
+  const idx=users.findIndex(x=>x.id===editingUserId); if(idx<0) return;
+  const u={...users[idx]};
+  u.name=$('#edName').value.trim()||u.name;
+  if(me.role==='host') u.role=$('#edRole').value;
+  u.phone=$('#edPhone').value.trim();
+  const p=$('#edPw').value.trim(); if(p) u.pw=p;
+  const img=await fileToData($('#edPhoto').files?.[0]); if(img) u.photo=img;
+  u.details=u.details||{};
+  u.details.gender=$('#edGender').value; u.details.dob=$('#edDob').value; u.details.blood=$('#edBlood').value; u.details.religion=$('#edReligion').value; u.details.caste=$('#edCaste').value; u.details.address=$('#edAddress').value;
+  u.roleInfo=u.roleInfo||{};
+  if(u.role==='student'){ u.roleInfo.program=$('#ed1').value; u.roleInfo.batch=$('#ed2').value; u.roleInfo.section=$('#ed3').value; u.roleInfo.year=$('#ed4').value; u.roleInfo.regNo=$('#edReg').value; u.roleInfo.rollNo=$('#edReg').value; }
+  if(u.role==='faculty'){ u.roleInfo.department=$('#ed1').value; u.roleInfo.staffId=$('#ed2').value; u.roleInfo.designation=$('#ed3').value; }
+  if(u.role==='alumni'){ u.roleInfo.passout=$('#ed1').value; u.roleInfo.company=$('#ed2').value; u.roleInfo.title=$('#ed3').value; }
+  users[idx]=u; store.write('mec:users',users); $('#inlineEditor').classList.remove('open'); hydrateHome(); renderUsers(); alert('Saved');
+}
+
+/* ===== Settings (role-limited editing) ===== */
+function renderSettings(){
+  if(!me) return showTab('home');
+  const wrap=$('#settingsContent'); wrap.innerHTML='';
+  const limited = (me.role==='student' || me.role==='faculty');
+  const account=`<div class="split">
+    <div class="card pad">
+      <h3 class="h" style="font-size:1.2rem">Account</h3>
+      <div class="row-2">
+        <div class="field"><label>Name</label><input id="acctName" ${limited?'disabled':''}></div>
+        <div class="field"><label>Email (User ID)</label><input id="acctEmail" disabled></div>
+        <div class="field"><label>Change Password</label><input id="acctPw" type="password" placeholder="leave blank to keep"></div>
+        <div class="field"><label>Phone</label><input id="acctPhone" ${limited?'disabled':''}></div>
+        <div class="field"><label>Photo</label><input id="acctPhoto" type="file" accept="image/*" ${limited?'disabled':''}></div>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="button grad" id="btnSaveAcct">Save</button></div>
+    </div>
+    <div class="card pad">
+      <h3 class="h" style="font-size:1.2rem">Personal Details</h3>
+      <div class="row-2">
+        <div class="field"><label>Gender</label><select id="pdGender" ${limited?'disabled':''}><option value="">—</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="field"><label>DOB</label><input type="date" id="pdDob" ${limited?'disabled':''}></div>
+        <div class="field"><label>Blood</label><input id="pdBlood" ${limited?'disabled':''}></div>
+        <div class="field"><label>Religion</label><input id="pdReligion" ${limited?'disabled':''}></div>
+        <div class="field"><label>Caste / Community</label><input id="pdCaste" ${limited?'disabled':''}></div>
+        <div class="field"><label>Address</label><input id="pdAddress" ${limited?'disabled':''}></div>
+      </div>
+      ${limited?'<div class="small" style="margin-top:6px">Note: Your profile can be updated by Faculty (students) or Host (faculty).</div>':''}
+      <hr class="sep">
+      <h3 class="h" style="font-size:1.2rem">University / Role Details</h3>
+      <div id="roleDetails"></div>
+    </div>
+  </div>`;
+  wrap.insertAdjacentHTML('beforeend', account);
+
+  $('#acctName').value=me.name||''; $('#acctEmail').value=me.email||''; $('#acctPhone').value=me.phone||'';
+  const d=me.details||{}; $('#pdGender').value=d.gender||''; $('#pdDob').value=d.dob||''; $('#pdBlood').value=d.blood||''; $('#pdReligion').value=d.religion||''; $('#pdCaste').value=d.caste||''; $('#pdAddress').value=d.address||'';
+  const r=me.roleInfo||{}; let html='';
+  html=`<div class="row-2">
+      <div class="field"><label>${me.role==='student'?'Program':'Department/Program'}</label><input id="rProgram" value="${r.program||r.department||''}" ${limited?'disabled':''}></div>
+      <div class="field"><label>${me.role==='student'?'Department':'Batch/Staff'}</label><input id="rDept" value="${me.role==='student'?r.department:(r.batch||r.staffId||'')}" ${limited?'disabled':''}></div>
+      <div class="field"><label>${me.role==='student'?'Batch':'Section/Passout'}</label><input id="rBatch" value="${me.role==='student'?r.batch:(r.section||r.passout||'')}" ${limited?'disabled':''}></div>
+      <div class="field"><label>${me.role==='student'?'Section':'Year/Desig'}</label><input id="rSection" value="${me.role==='student'?r.section:(r.year||r.designation||'')}" ${limited?'disabled':''}></div>
+      <div class="field"><label>${me.role==='student'?'Year':'Company'}</label><input id="rYear" value="${r.year||r.company||''}" ${limited?'disabled':''}></div>
+      <div class="field"><label>Reg / Roll</label><input id="rReg" value="${r.regNo||r.rollNo||''}" ${limited?'disabled':''}></div>
+    </div>`;
+  $('#roleDetails').innerHTML=html;
+
+  $('#btnSaveAcct').onclick=async()=>{
+    const pw=$('#acctPw').value.trim(); if(pw) me.pw=pw;
+    if(!(me.role==='student' || me.role==='faculty')){
+      me.name=$('#acctName').value.trim()||me.name;
+      me.phone=$('#acctPhone').value.trim();
+      const img=await fileToData($('#acctPhoto').files?.[0]); if(img) me.photo=img;
+      me.details||={}; me.details.gender=$('#pdGender').value; me.details.dob=$('#pdDob').value; me.details.blood=$('#pdBlood').value; me.details.religion=$('#pdReligion').value; me.details.caste=$('#pdCaste').value; me.details.address=$('#pdAddress').value;
+      me.roleInfo||={};
+      if(me.role==='student'){ me.roleInfo.program=$('#rProgram').value; me.roleInfo.department=$('#rDept').value; me.roleInfo.batch=$('#rBatch').value; me.roleInfo.section=$('#rSection').value; me.roleInfo.year=$('#rYear').value; me.roleInfo.regNo=$('#rReg').value; me.roleInfo.rollNo=$('#rReg').value; }
+      if(me.role==='faculty'){ me.roleInfo.department=$('#rProgram').value; me.roleInfo.staffId=$('#rDept').value; me.roleInfo.designation=$('#rSection').value; }
+      if(me.role==='alumni'){ me.roleInfo.passout=$('#rBatch').value; me.roleInfo.company=$('#rYear').value; me.roleInfo.title=$('#rSection').value; }
+    }
+    users=users.map(u=>u.id===me.id?me:u); store.write('mec:users',users); store.write('mec:me',me); hydrateHome(); alert('Saved');
+  };
+}
+
+/* ===== Viewer ===== */
+function openViewer(src){ const v=$('#viewer'); v.classList.add('open'); v.querySelector('img').src=src }
+$('#viewerClose').onclick=()=>$('#viewer').classList.remove('open');
+
+/* ===== Desktop comet ===== */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches){ $('#comet').innerHTML=''; return }
+  const c=$('#comet');
+  const ball=document.createElement('div'); ball.className='ball'; c.appendChild(ball);
+  const dots=Array.from({length:22},(_,i)=>{const d=document.createElement('div'); d.className='dot'; d.style.opacity=1-i/22; c.appendChild(d); return d});
+  let px=innerWidth/2,py=innerHeight/2,tx=px,ty=py; addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+  (function tick(){ px+=(tx-px)*0.35; py+=(ty-py)*0.35; let x=px,y=py; ball.style.transform=`translate(${px-parseFloat(getComputedStyle(ball).width)/2}px,${py-parseFloat(getComputedStyle(ball).height)/2}px)`; dots.forEach((d,i)=>{const k=(i+1)/dots.length; x+=(tx-px)*(k*.04); y+=(ty-py)*(k*.04); d.style.transform=`translate(${x}px,${y}px)`}); requestAnimationFrame(tick) })();
+})();
+
+/* ===== Simple router on load & back ===== */
+function applyHashRoute(initial=false){
+  const {tab,campus,profile}=getHash();
+  if(profile && initial){
+    const u=users.find(x=>x.id===profile); if(u){
+      setSession(me);
+      $('#welcomeName').textContent=u.name+' (view)'; $('#homeEmail').textContent=u.email; $('#homeRole').textContent=u.role;
+      if(u.photo) $('#homeAvatar').innerHTML=`<img src="${u.photo}"/>`;
+      const d=u.details||{}, r=u.roleInfo||{}; const box=$('#homeDetails'); box.innerHTML='';
+      [['Email',u.email],['Phone',u.phone],['DOB',d.dob],['Gender',d.gender],['Religion',d.religion],['Address',d.address]].forEach(([k,v])=>box.appendChild(addField(k,v)));
+      showTab('home', false); return;
+    }
+  }
+  if(tab){ showTab(tab, false) } else { showTab('home', false) }
+  if(campus){
+    if(tab!=='campus') renderCampus();
+    const p=campusDB.find(x=>x.id===campus);
+    if(p) openCampusView(p,false);
+  }else{
+    closeCampusView(true);
+  }
+}
+window.addEventListener('popstate',()=>applyHashRoute(false));
+window.addEventListener('hashchange',()=>applyHashRoute(false));
+applyHashRoute(true);
+
+/* Pause videos if app is backgrounded (mobile safety) */
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) stopVideos(document.body) });
+
+/* ===== Download helper ===== */
+function download(name, data){const a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);a.download=name;a.click()}
+</script>
+</body>
+</html>
